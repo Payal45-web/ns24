@@ -20,7 +20,7 @@ const services = [
     ],
     icon: Construction,
     gradient: "from-blue-600 to-blue-900",
-    image: "/dist/construction.jpg",
+    image: "/dist/assets/construction.jpg",
   },
   {
     title: "Design",
