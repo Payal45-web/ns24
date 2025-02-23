@@ -1,0 +1,12 @@
+name = "vite-react-typescript-starter"
+compatibility_date = "2024-01-30"
+main = "dist/index.html"
+
+[site]
+bucket = "./dist"
+
+[build]
+command = "npm run build"
+
+[build.upload]
+format = "service-worker"
