@@ -79,8 +79,9 @@ const Footer = () => {
             &copy; {new Date().getFullYear()} NS 24. All rights reserved.
           </p>
           <p className="text-gray-300">
-            Developed & Maintained By <a href="https://nexolvetechnologiesindia.com">Nexolve Technologies</a>
+            Developed & Maintained By
           </p>
+          <p className="text-blue"><a href="https://nexolvetechnologiesindia.com">Nexolve Technologies</a></p>
         </div>
       </div>
     </footer>
