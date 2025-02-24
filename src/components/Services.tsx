@@ -20,7 +20,7 @@ const services = [
     ],
     icon: Construction,
     gradient: "from-blue-600 to-blue-900",
-    image: "/dist/assets/construction.jpg",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80", // Dynamic URL for Construction
   },
   {
     title: "Design",
@@ -36,7 +36,7 @@ const services = [
     ],
     icon: PencilRuler,
     gradient: "from-blue-400 to-blue-700",
-    image: "/dist/assets/design.jpg",
+    image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80", // Dynamic URL for Design
   },
 ];
 
@@ -75,7 +75,7 @@ const Services = () => {
                   className="w-full h-full"
                 >
                   <img
-                    src={service.image}
+                    src={service.image} // Dynamic URL for the image
                     alt={service.title}
                     className="w-full h-full object-cover"
                   />
