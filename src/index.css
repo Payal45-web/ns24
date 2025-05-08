@@ -307,3 +307,30 @@
     filter: brightness(0.8) saturate(1.1);
   }
 }
+
+
+
+.animate-bounce {
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+.floating-label {
+  @apply absolute left-2 top-2 text-gray-500 transition-all;
+}
+
+input:focus + .floating-label, input:not(:placeholder-shown) + .floating-label,
+textarea:focus + .floating-label, textarea:not(:placeholder-shown) + .floating-label {
+  @apply top-[-10px] left-2 text-sm text-blue-600 bg-white px-1;
+}
