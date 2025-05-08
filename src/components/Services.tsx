@@ -1,41 +1,88 @@
-import { motion } from 'framer-motion';
-import { Home, Building, Wrench } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import './Services.css';
 
 const services = [
-  { title: 'Residential Properties', icon: Home, description: 'Find your dream home with our expert guidance.' },
-  { title: 'Commercial Spaces', icon: Building, description: 'Explore commercial properties tailored for your business.' },
-  { title: 'Property Management', icon: Wrench, description: 'We manage your property with care and efficiency.' },
+  {
+    number: '01',
+    title: 'Luxury Residences',
+    description: 'Discover our curated selection of luxury homes, designed for those who seek elegance and exclusivity in every detail.',
+    image: '/assets/S1.jpg',
+  },
+  {
+    number: '02',
+    title: 'Eco Green Buildings',
+    description: 'Explore sustainable properties that blend modern design with eco-friendly technology, perfect for a greener lifestyle.',
+    image: '/assets/S2.jpg',
+  },
+  {
+    number: '03',
+    title: 'Unique Vacation Homes',
+    description: 'Find your perfect getaway with our unique vacation homes, offering unparalleled comfort in breathtaking locations.',
+    image: '/assets/S3.jpg',
+  },
 ];
 
 const Services = () => {
+  const [activeService, setActiveService] = useState(0);
+
   return (
-    <section id="services" className="py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <motion.h2
-          className="text-4xl font-bold text-center text-gray-900 mb-12"
+    <section id="services" className="services-section">
+      <div className="services-container">
+        {/* Header Section */}
+        <motion.div
+          className="services-header"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          Our Services
-        </motion.h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {services.map((service, index) => (
+          <h2 className="services-pretitle">What We Offer</h2>
+          <h3 className="services-title">Comprehensive Real Estate Solutions</h3>
+          <p className="services-description">
+            Our comprehensive services encompass luxury property sales, sustainable green building investments, and premium vacation rentals.
+          </p>
+        </motion.div>
+
+        {/* Services List and Details */}
+        <div className="services-content">
+          <div className="services-list">
+            {services.map((service, index) => (
+              <motion.div
+                key={index}
+                className={`service-tab ${activeService === index ? 'active' : ''}`}
+                onMouseEnter={() => setActiveService(index)}
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.3 }}
+              >
+                <span className="service-number">{service.number}</span>
+                <h4 className="service-tab-title">{service.title}</h4>
+              </motion.div>
+            ))}
+          </div>
+
+          <AnimatePresence mode="wait">
             <motion.div
-              key={index}
-              className="bg-white rounded-lg shadow-lg p-6 text-center"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-              viewport={{ once: true }}
-              whileHover={{ scale: 1.05 }}
+              key={activeService}
+              className="service-details"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.5 }}
             >
-              <service.icon className="w-12 h-12 text-blue-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
-              <p className="text-gray-600">{service.description}</p>
+              <div className="service-details-content">
+                <h3 className="service-details-title">{services[activeService].title}</h3>
+                <p className="service-details-description">{services[activeService].description}</p>
+              </div>
+              <div className="service-details-image-wrapper">
+                <img
+                  src={services[activeService].image}
+                  alt={services[activeService].title}
+                  className="service-details-image"
+                />
+              </div>
             </motion.div>
-          ))}
+          </AnimatePresence>
         </div>
       </div>
     </section>
