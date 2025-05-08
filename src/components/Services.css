@@ -12,11 +12,12 @@
   }
   
   .services-header {
-    text-align: center;
+    text-align: left;
     margin-bottom: 5rem;
   }
   
   .services-pretitle {
+    display: inline-block;
     font-size: 1.1rem;
     font-weight: 500;
     color: #2563EB;
@@ -24,6 +25,11 @@
     letter-spacing: 2px;
     font-family: 'Poppins', sans-serif;
     margin-bottom: 1rem;
+    background-color: #F9FAFB;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    border: 1px solid #E5E7EB; /* Added border for visibility */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
   }
   
   .services-title {
@@ -41,65 +47,29 @@
     line-height: 1.6;
     font-family: 'Poppins', sans-serif;
     max-width: 700px;
-    margin: 0 auto;
   }
   
   .services-content {
     display: flex;
     gap: 4rem;
-  }
-  
-  .services-list {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-  
-  .service-tab {
-    display: flex;
     align-items: center;
-    gap: 1.5rem;
-    padding: 1rem 0;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-  
-  .service-tab:hover {
-    background-color: #F9FAFB;
-    padding-left: 1rem;
-  }
-  
-  .service-tab.active {
-    background-color: #F9FAFB;
-    padding-left: 1rem;
-    border-left: 4px solid #2563EB;
-  }
-  
-  .service-number {
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: #E5E5E5;
-    font-family: 'Montserrat', sans-serif;
-    line-height: 1;
-  }
-  
-  .service-tab-title {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: #1F2937;
-    font-family: 'Poppins', sans-serif;
   }
   
   .service-details {
     flex: 2;
     display: flex;
-    gap: 2rem;
-    align-items: center;
+    flex-direction: column;
+    gap: 1rem;
   }
   
   .service-details-content {
-    flex: 1;
+    text-align: left;
+  }
+  
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
   }
   
   .service-details-title {
@@ -129,6 +99,73 @@
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
   }
   
+  .services-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column-reverse; /* Vertical layout, bottom to top */
+    gap: 2rem;
+  }
+  
+  .service-tab {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .service-tab:hover {
+    background-color: #F9FAFB;
+    padding-left: 1rem;
+  }
+  
+  .service-tab.active {
+    background-color: #F9FAFB;
+    padding-left: 1rem;
+  }
+  
+  .service-tab-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  
+  .service-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #4B5563; /* Darker gray to match VistaHaven */
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1;
+  }
+  
+  .service-tab.active .service-number {
+    color: #2563EB; /* Blue for active tab */
+  }
+  
+  .service-tab-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1F2937;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .service-tab.active .service-tab-title {
+    color: #2563EB; /* Blue for active tab */
+  }
+  
+  .service-arrow {
+    font-size: 1.2rem;
+    color: #6B7280;
+    transition: all 0.3s ease;
+  }
+  
+  .service-tab.active .service-arrow {
+    color: #2563EB;
+    transform: rotate(90deg); /* Rotate arrow when active */
+  }
+  
   /* Responsive Styles */
   @media (max-width: 1024px) {
     .services-content {
@@ -136,33 +173,12 @@
     }
   
     .services-list {
-      flex-direction: row;
-      justify-content: space-between;
+      flex-direction: column-reverse; /* Keep vertical bottom-to-top layout on smaller screens */
     }
   
     .service-tab {
-      flex-direction: column;
-      align-items: flex-start;
       padding: 1rem;
-      width: 30%;
-    }
-  
-    .service-tab.active {
-      border-left: none;
-      border-bottom: 4px solid #2563EB;
-      padding-left: 1rem;
-    }
-  
-    .service-tab:hover {
-      padding-left: 1rem;
-    }
-  
-    .service-number {
-      font-size: 2rem;
-    }
-  
-    .service-details {
-      flex-direction: column;
+      width: 100%;
     }
   
     .service-details-content,
@@ -181,7 +197,7 @@
     }
   
     .services-list {
-      flex-direction: column;
+      flex-direction: column-reverse; /* Ensure vertical bottom-to-top layout */
     }
   
     .service-tab {
@@ -220,5 +236,9 @@
   
     .service-details-description {
       font-size: 1rem;
+    }
+  
+    .service-icon {
+      font-size: 2rem;
     }
   }
